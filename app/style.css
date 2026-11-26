@@ -1,0 +1,446 @@
+/* Indonesia in Figures — stylesheet.
+   Identity: deep BPS green on warm paper, a batik-red accent for the
+   active states, tabular numbers, and a plain system font stack so the
+   page needs no downloaded fonts. Layout is fluid with two breakpoints:
+   a two-column spread on wide screens, one column on phones. */
+
+:root {
+  --green: #14532d;
+  --green-deep: #0c3a1f;
+  --green-soft: #e3efe4;
+  --paper: #faf6ec;
+  --paper-card: #fffdf6;
+  --ink: #1d2419;
+  --ink-soft: #55604e;
+  --red: #b3352b;
+  --gold: #c99a2e;
+  --line: #d8d2bd;
+  --bar: #2e7d46;
+  --bar-neg: #b3352b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* --- Masthead and navigation --- */
+
+.masthead {
+  background: var(--green-deep);
+  color: #f3efe0;
+  border-bottom: 4px solid var(--gold);
+}
+
+.masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 20px 6px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tagline {
+  margin: 4px 0 12px;
+  color: #cfd8c6;
+  font-size: 0.92rem;
+}
+
+.main-nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.main-nav a {
+  color: #e8ecd9;
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+}
+
+.main-nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.main-nav a[aria-current="page"] {
+  background: var(--red);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* --- Page frame --- */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  outline: none;
+}
+
+.kicker {
+  margin: 0 0 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--green-deep);
+}
+
+h3 {
+  margin: 26px 0 10px;
+  font-size: 1.25rem;
+  color: var(--green-deep);
+}
+
+.intro {
+  max-width: 46rem;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+}
+
+/* --- Stat cards --- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.cards.small {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 14px 16px 12px;
+}
+
+.card-label {
+  margin: 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.card-value {
+  margin: 4px 0 2px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* --- Panels, figures, charts --- */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 0 0 18px;
+}
+
+figure.panel {
+  margin-bottom: 18px;
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+  color: var(--green-deep);
+  font-size: 1.08rem;
+}
+
+figcaption .unit {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart .zero {
+  stroke: var(--ink-soft);
+  stroke-width: 1.4;
+}
+
+.chart .axis {
+  fill: var(--ink-soft);
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+.chart .val {
+  fill: var(--green-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart .bar {
+  fill: var(--bar);
+}
+
+.chart .bar.neg {
+  fill: var(--bar-neg);
+}
+
+.chart .line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .dot {
+  fill: var(--paper-card);
+  stroke: var(--red);
+  stroke-width: 2.4;
+}
+
+.reading {
+  margin: 8px 0 4px;
+}
+
+.source {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.panel.note h3 {
+  margin-top: 0;
+}
+
+/* --- Tables --- */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-card);
+  margin-bottom: 14px;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  min-width: 560px;
+}
+
+table.data th,
+table.data td {
+  padding: 9px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+table.data thead th {
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+table.data tbody tr:nth-child(even) {
+  background: #f4efdd;
+}
+
+table.data tbody tr:hover {
+  background: #eee7cd;
+}
+
+table.data .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+table.data .strong {
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+table.data .src {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* --- Controls (search, sort, explorer) --- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  align-items: end;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--green-deep);
+  font-size: 0.95rem;
+}
+
+.controls input,
+.controls select {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid var(--green);
+  border-radius: 6px;
+  padding: 8px 11px;
+  min-width: 230px;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.controls .count {
+  margin: 0 0 9px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* --- Footer --- */
+
+.colophon {
+  border-top: 2px solid var(--green);
+  background: var(--green-soft);
+  padding: 22px 20px 30px;
+}
+
+.colophon p {
+  max-width: 1080px;
+  margin: 0 auto 8px;
+  font-size: 0.94rem;
+}
+
+.colophon .fineprint {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+/* --- Small screens --- */
+
+@media (max-width: 860px) {
+  .cards,
+  .cards.small {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+  .brand {
+    font-size: 1.55rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .cards,
+  .cards.small {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card-value {
+    font-size: 1.22rem;
+  }
+  .page {
+    padding: 20px 13px 32px;
+  }
+  .controls input,
+  .controls select {
+    min-width: 0;
+    width: 100%;
+  }
+  .controls label {
+    width: 100%;
+  }
+  table.data {
+    min-width: 480px;
+  }
+}
